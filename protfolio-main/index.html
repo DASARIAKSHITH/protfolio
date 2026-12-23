@@ -111,31 +111,29 @@
     z-index: 0;
     opacity: 0.52;
     pointer-events: none;
+    contain: strict;
   }
 
   .ambient-orb{
     position: fixed;
     border-radius: 50%;
-    filter: blur(95px);
     pointer-events: none;
     z-index: 0;
-    opacity: 0.26;
-    will-change: transform;
   }
   .orb-1{
-    width: 380px;
-    height: 380px;
-    background: var(--neon);
-    top: -120px;
-    right: -80px;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(217, 70, 239, 0.24) 0%, rgba(217, 70, 239, 0.08) 42%, transparent 72%);
+    top: -190px;
+    right: -150px;
     animation: orbDrift 14s ease-in-out infinite alternate;
   }
   .orb-2{
-    width: 340px;
-    height: 340px;
-    background: var(--dusty-purple);
-    bottom: 8%;
-    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(107, 88, 124, 0.26) 0%, rgba(107, 88, 124, 0.08) 44%, transparent 72%);
+    bottom: 2%;
+    left: -170px;
     animation: orbDrift 18s ease-in-out infinite alternate-reverse;
   }
   @keyframes orbDrift{
@@ -581,7 +579,6 @@
     font-weight: 600;
     cursor: default;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    will-change: transform;
   }
   .float-icon svg{
     width: 22px;
@@ -621,6 +618,7 @@
     background: rgba(44, 40, 48, 0.34);
     overflow: hidden;
     position: relative;
+    contain: layout style;
   }
   .marquee-band::before,
   .marquee-band::after{
@@ -654,6 +652,7 @@
     display: flex;
     overflow: hidden;
     user-select: none;
+    touch-action: pan-y;
   }
   .marquee-track{
     display: flex;
@@ -706,6 +705,7 @@
     padding: 28px;
     transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     position: relative;
+    contain: layout style;
   }
   .card:hover{
     transform: translateY(-4px);
@@ -802,7 +802,6 @@
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform;
   }
   .skill-card p{
     font-size: 0.86rem;
@@ -1301,6 +1300,24 @@
 </head>
 <body>
 
+<!-- Shared SVG Icon Sprite -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95 4 0 4.7 2.5 4.7 5.8V21h-4v-5.4c0-1.3 0-3-1.85-3-1.85 0-2.1 1.4-2.1 2.9V21H9z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 4 8 8 8-8"/></g></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></g></symbol>
+    <symbol id="i-py" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-c" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M15 9a4 4 0 1 0 0 6"/></g></symbol>
+    <symbol id="i-aws" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 15a4 4 0 0 0 4 4h10a4 4 0 0 0 1-7.87A5.5 5.5 0 0 0 7.2 8.5 4.5 4.5 0 0 0 3 15Z"/></symbol>
+    <symbol id="i-html" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3Z"/></symbol>
+    <symbol id="i-css" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 8h10l-1 8-4 1.5L8 16"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 9a6 6 0 0 1-6 6H9"/></g></symbol>
+    <symbol id="i-cpp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M16 8v8M12 12h8M6 8l-3 4 3 4"/></symbol>
+    <symbol id="i-js" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 17V7l7 10V7"/></symbol>
+  </defs>
+</svg>
+
 <a class="skip-link" href="#home">Skip to content</a>
 
 <canvas id="netCanvas" aria-hidden="true"></canvas>
@@ -1360,15 +1377,15 @@
       </div>
       <div class="hero-socials hero-enter d4">
         <a class="social-pill" href="https://github.com/DASARIAKSHTIH" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
           <span>GitHub</span>
         </a>
         <a class="social-pill" href="https://www.linkedin.com/in/dasari-akshith-23304733b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95 4 0 4.7 2.5 4.7 5.8V21h-4v-5.4c0-1.3 0-3-1.85-3-1.85 0-2.1 1.4-2.1 2.9V21H9z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-linkedin"/></svg>
           <span>LinkedIn</span>
         </a>
         <a class="social-pill" href="mailto:akshtihdasari3927@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 4 8 8 8-8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-mail"/></svg>
           <span>Email</span>
         </a>
       </div>
@@ -1416,26 +1433,26 @@
   <div class="marquee-label">Core Toolkit &amp; Learning Ecosystem</div>
   <div class="marquee-viewport">
     <div class="marquee-track">
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>Python</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M15 9a4 4 0 1 0 0 6"/></svg><span>C</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 0 0 4 4h10a4 4 0 0 0 1-7.87A5.5 5.5 0 0 0 7.2 8.5 4.5 4.5 0 0 0 3 15Z"/></svg><span>AWS</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3Z"/></svg><span>HTML5</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8h10l-1 8-4 1.5L8 16"/></svg><span>CSS3</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 9a6 6 0 0 1-6 6H9"/></svg><span>Git</span><span class="badge-tag">Learning</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg><span>GitHub</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8v8M12 12h8M6 8l-3 4 3 4"/></svg><span>C++</span><span class="badge-tag">Exploring</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17V7l7 10V7"/></svg><span>JavaScript</span><span class="badge-tag">Learning</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-py"/></svg><span>Python</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-c"/></svg><span>C</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-aws"/></svg><span>AWS</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-html"/></svg><span>HTML5</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-css"/></svg><span>CSS3</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-git"/></svg><span>Git</span><span class="badge-tag">Learning</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cpp"/></svg><span>C++</span><span class="badge-tag">Exploring</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-js"/></svg><span>JavaScript</span><span class="badge-tag">Learning</span></div>
     </div>
     <div class="marquee-track" aria-hidden="true">
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>Python</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M15 9a4 4 0 1 0 0 6"/></svg><span>C</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15a4 4 0 0 0 4 4h10a4 4 0 0 0 1-7.87A5.5 5.5 0 0 0 7.2 8.5 4.5 4.5 0 0 0 3 15Z"/></svg><span>AWS</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3h16l-1.5 15L12 21l-6.5-3L4 3Z"/></svg><span>HTML5</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8h10l-1 8-4 1.5L8 16"/></svg><span>CSS3</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 9v6M18 9a6 6 0 0 1-6 6H9"/></svg><span>Git</span><span class="badge-tag">Learning</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg><span>GitHub</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8v8M12 12h8M6 8l-3 4 3 4"/></svg><span>C++</span><span class="badge-tag">Exploring</span></div>
-      <div class="tech-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17V7l7 10V7"/></svg><span>JavaScript</span><span class="badge-tag">Learning</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-py"/></svg><span>Python</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-c"/></svg><span>C</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-aws"/></svg><span>AWS</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-html"/></svg><span>HTML5</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-css"/></svg><span>CSS3</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-git"/></svg><span>Git</span><span class="badge-tag">Learning</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-github"/></svg><span>GitHub</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-cpp"/></svg><span>C++</span><span class="badge-tag">Exploring</span></div>
+      <div class="tech-chip"><svg viewBox="0 0 24 24"><use href="#i-js"/></svg><span>JavaScript</span><span class="badge-tag">Learning</span></div>
     </div>
   </div>
 </div>
@@ -1528,7 +1545,7 @@
         </div>
         <div class="project-links">
           <a class="proj-link primary" href="https://github.com/DASARIAKSHTIH" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
             <span>GitHub Profile</span>
           </a>
           <a class="proj-link" href="#home">
@@ -1646,7 +1663,7 @@
   <div class="cert-grid reveal">
     <article class="card cert-card">
       <span class="cnum">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-award"/></svg>
         CERTIFICATION · 01
       </span>
       <h3>AWS &amp; AIML — 6-Month Program</h3>
@@ -1656,7 +1673,7 @@
 
     <article class="card cert-card">
       <span class="cnum">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-award"/></svg>
         CERTIFICATION · 02
       </span>
       <h3>Cyber Security — 1-Day Program</h3>
@@ -1691,7 +1708,7 @@
       <div class="contact-info-list">
         <div class="contact-item">
           <a class="contact-item-left" href="mailto:akshtihdasari3927@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 4 8 8 8-8"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-mail"/></svg>
             <div>
               <span class="contact-item-label">Email</span>
               <span class="contact-item-val">akshtihdasari3927@gmail.com</span>
@@ -1713,7 +1730,7 @@
 
         <a class="contact-item" href="https://github.com/DASARIAKSHTIH" target="_blank" rel="noopener noreferrer">
           <div class="contact-item-left">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-github"/></svg>
             <div>
               <span class="contact-item-label">GitHub</span>
               <span class="contact-item-val">github.com/DASARIAKSHTIH</span>
@@ -1724,7 +1741,7 @@
 
         <a class="contact-item" href="https://www.linkedin.com/in/dasari-akshith-23304733b" target="_blank" rel="noopener noreferrer">
           <div class="contact-item-left">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95 4 0 4.7 2.5 4.7 5.8V21h-4v-5.4c0-1.3 0-3-1.85-3-1.85 0-2.1 1.4-2.1 2.9V21H9z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-linkedin"/></svg>
             <div>
               <span class="contact-item-label">LinkedIn</span>
               <span class="contact-item-val">/in/dasari-akshith-23304733b</span>
@@ -1796,52 +1813,74 @@
 </div>
 
 <script>
-// ---------- 1. Navigation Drawer & Sticky Scroll State ----------
-const navbar = document.getElementById('navbar');
-const navToggle = document.getElementById('navToggle');
-const navMenu = document.getElementById('navMenu');
-const navLinks = navMenu ? Array.from(navMenu.querySelectorAll('a')) : [];
+(() => {
+  'use strict';
 
-if (navToggle && navMenu) {
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduceMotion = motionQuery.matches;
+
+  // ---------- 1. Navigation Drawer & Scroll State ----------
+  const navbar = document.getElementById('navbar');
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  const navLinks = navMenu ? Array.from(navMenu.querySelectorAll('a')) : [];
+  let isScrolled = false;
+
   const closeMenu = () => {
+    if (!navMenu || !navToggle || !navMenu.classList.contains('open')) return;
     navMenu.classList.remove('open');
     navToggle.setAttribute('aria-expanded', 'false');
   };
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
 
-  navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+    navMenu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) closeMenu();
+    });
+  }
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
-  });
-}
+  const syncNavOnScroll = () => {
+    if (!navbar) return;
+    const nextScrolled = window.scrollY > 24;
+    if (nextScrolled !== isScrolled) {
+      isScrolled = nextScrolled;
+      navbar.classList.toggle('scrolled', isScrolled);
+    }
+  };
+  syncNavOnScroll();
+  window.addEventListener('scroll', syncNavOnScroll, { passive: true });
 
-const syncNavOnScroll = () => {
-  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
-};
-syncNavOnScroll();
-window.addEventListener('scroll', syncNavOnScroll, { passive: true });
-
-// ---------- 2. Typewriter Intro Animation ----------
-const typewriterEl = document.getElementById('typewriterText');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const roles = [
-  'Computer Science Student',
-  'Aspiring AI Developer',
-  'Python Programmer',
-  'Future Software Engineer'
-];
-
-if (typewriterEl && !reduceMotion) {
+  // ---------- 2. Typewriter Intro Animation ----------
+  const typewriterEl = document.getElementById('typewriterText');
+  const roles = [
+    'Computer Science Student',
+    'Aspiring AI Developer',
+    'Python Programmer',
+    'Future Software Engineer'
+  ];
   let roleIdx = 0;
   let charIdx = roles[0].length;
   let isDeleting = true;
+  let typeTimer = null;
+
+  const scheduleTypewriter = (delay) => {
+    clearTimeout(typeTimer);
+    if (reduceMotion || document.visibilityState !== 'visible') {
+      typeTimer = null;
+      return;
+    }
+    typeTimer = setTimeout(tickTypewriter, delay);
+  };
 
   const tickTypewriter = () => {
+    if (!typewriterEl || reduceMotion || document.visibilityState !== 'visible') {
+      typeTimer = null;
+      return;
+    }
     const current = roles[roleIdx];
     if (isDeleting) {
       charIdx--;
@@ -1849,288 +1888,377 @@ if (typewriterEl && !reduceMotion) {
       if (charIdx === 0) {
         isDeleting = false;
         roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tickTypewriter, 380);
+        scheduleTypewriter(380);
         return;
       }
-      setTimeout(tickTypewriter, 45);
+      scheduleTypewriter(45);
     } else {
       charIdx++;
       typewriterEl.textContent = current.slice(0, charIdx);
       if (charIdx === current.length) {
         isDeleting = true;
-        setTimeout(tickTypewriter, 1650);
+        scheduleTypewriter(1650);
         return;
       }
-      setTimeout(tickTypewriter, 82);
+      scheduleTypewriter(82);
     }
   };
 
-  setTimeout(tickTypewriter, 1500);
-}
-
-// ---------- 3. Lightweight Particle Network Canvas ----------
-const canvas = document.getElementById('netCanvas');
-const ctx = canvas ? canvas.getContext('2d') : null;
-const MAX_DIST = 145;
-const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
-
-let w = 0;
-let h = 0;
-let particles = [];
-let rafId = null;
-
-function initParticles() {
-  const count = Math.min(58, Math.max(18, Math.floor(window.innerWidth / 22)));
-  particles = Array.from({ length: count }, (_, idx) => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.22,
-    vy: (Math.random() - 0.5) * 0.22,
-    tint: idx % 5 === 0 ? '243,191,76' : (idx % 2 === 0 ? '217,70,239' : '107,88,124')
-  }));
-}
-
-function resizeCanvas() {
-  if (!canvas || !ctx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  w = window.innerWidth;
-  h = window.innerHeight;
-  canvas.width = Math.floor(w * dpr);
-  canvas.height = Math.floor(h * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  if (!particles.length) {
-    initParticles();
-  } else {
-    for (const p of particles) {
-      if (p.x > w) p.x = Math.random() * w;
-      if (p.y > h) p.y = Math.random() * h;
-    }
-  }
-}
-
-function drawFrame() {
-  if (!ctx) return;
-  ctx.clearRect(0, 0, w, h);
-
-  for (const p of particles) {
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0 || p.x > w) p.vx *= -1;
-    if (p.y < 0 || p.y > h) p.vy *= -1;
+  if (typewriterEl && !reduceMotion) {
+    scheduleTypewriter(1500);
   }
 
-  ctx.lineWidth = 1;
-  for (let i = 0; i < particles.length; i++) {
-    const a = particles[i];
-    for (let j = i + 1; j < particles.length; j++) {
-      const b = particles[j];
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      const distSq = dx * dx + dy * dy;
-      if (distSq < MAX_DIST_SQ) {
-        const alpha = 0.16 * (1 - Math.sqrt(distSq) / MAX_DIST);
-        ctx.strokeStyle = `rgba(107,88,124,${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
+  // ---------- 3. Batched Particle Network Canvas ----------
+  const canvas = document.getElementById('netCanvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const TAU = Math.PI * 2;
+  const MAX_DIST = 145;
+  const MAX_DIST_SQ = MAX_DIST * MAX_DIST;
+  const EDGE_BUCKETS = 8;
+  const EDGE_STYLES = Array.from({ length: EDGE_BUCKETS }, (_, b) =>
+    `rgba(107,88,124,${(0.16 * (1 - (b + 0.5) / EDGE_BUCKETS)).toFixed(3)})`
+  );
+  const TINT_COLORS = [
+    'rgba(217,70,239,0.55)',
+    'rgba(107,88,124,0.55)',
+    'rgba(243,191,76,0.55)'
+  ];
+
+  let w = 0;
+  let h = 0;
+  let particles = [];
+  let rafId = null;
+
+  const initParticles = () => {
+    const count = Math.min(58, Math.max(18, Math.floor(window.innerWidth / 22)));
+    particles = Array.from({ length: count }, (_, idx) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: (Math.random() - 0.5) * 0.22,
+      tintIdx: idx % 5 === 0 ? 2 : (idx & 1)
+    }));
+  };
+
+  const resizeCanvas = () => {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (!particles.length) {
+      initParticles();
+    } else {
+      for (const p of particles) {
+        if (p.x > w) p.x = Math.random() * w;
+        if (p.y > h) p.y = Math.random() * h;
       }
     }
-  }
+  };
 
-  for (const p of particles) {
-    ctx.fillStyle = `rgba(${p.tint},0.55)`;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
+  const edgeQueues = Array.from({ length: EDGE_BUCKETS }, () => []);
+  const dotBuckets = [[], [], []];
 
-function animateCanvas() {
-  drawFrame();
-  if (!reduceMotion && document.visibilityState === 'visible') {
-    rafId = requestAnimationFrame(animateCanvas);
-  } else {
-    rafId = null;
-  }
-}
+  const drawFrame = () => {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
 
-if (canvas && ctx) {
-  resizeCanvas();
-  let resizeTimer = null;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      resizeCanvas();
-      if (reduceMotion) drawFrame();
-    }, 150);
-  }, { passive: true });
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      dotBuckets[p.tintIdx].push(p);
+    }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && !reduceMotion && rafId === null) {
-      animateCanvas();
-    } else if (document.visibilityState !== 'visible' && rafId !== null) {
+    for (let i = 0; i < particles.length; i++) {
+      const a = particles[i];
+      for (let j = i + 1; j < particles.length; j++) {
+        const b = particles[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < MAX_DIST_SQ) {
+          const bucket = Math.min(
+            EDGE_BUCKETS - 1,
+            Math.floor((Math.sqrt(distSq) / MAX_DIST) * EDGE_BUCKETS)
+          );
+          edgeQueues[bucket].push(a.x, a.y, b.x, b.y);
+        }
+      }
+    }
+
+    ctx.lineWidth = 1;
+    for (let b = 0; b < EDGE_BUCKETS; b++) {
+      const queue = edgeQueues[b];
+      if (!queue.length) continue;
+      ctx.strokeStyle = EDGE_STYLES[b];
+      ctx.beginPath();
+      for (let k = 0; k < queue.length; k += 4) {
+        ctx.moveTo(queue[k], queue[k + 1]);
+        ctx.lineTo(queue[k + 2], queue[k + 3]);
+      }
+      ctx.stroke();
+      queue.length = 0;
+    }
+
+    for (let t = 0; t < TINT_COLORS.length; t++) {
+      const list = dotBuckets[t];
+      if (!list.length) continue;
+      ctx.fillStyle = TINT_COLORS[t];
+      ctx.beginPath();
+      for (let k = 0; k < list.length; k++) {
+        const p = list[k];
+        ctx.moveTo(p.x + 1.6, p.y);
+        ctx.arc(p.x, p.y, 1.6, 0, TAU);
+      }
+      ctx.fill();
+      list.length = 0;
+    }
+  };
+
+  const stopCanvas = () => {
+    if (rafId !== null) {
       cancelAnimationFrame(rafId);
       rafId = null;
     }
-  });
+  };
 
-  if (reduceMotion) {
+  const animateCanvas = () => {
     drawFrame();
-  } else {
-    animateCanvas();
-  }
-}
-
-// ---------- 4. Subtle 3D Tilt on Profile Frame ----------
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const profileTilt = document.getElementById('profileTilt');
-if (profileTilt && !reduceMotion && finePointer) {
-  let frame = null;
-  profileTilt.addEventListener('mousemove', (e) => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      const r = profileTilt.getBoundingClientRect();
-      const rx = (((e.clientY - r.top) / r.height) - 0.5) * -10;
-      const ry = (((e.clientX - r.left) / r.width) - 0.5) * 10;
-      profileTilt.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-    });
-  });
-  profileTilt.addEventListener('mouseleave', () => {
-    if (frame) {
-      cancelAnimationFrame(frame);
-      frame = null;
+    if (!reduceMotion && document.visibilityState === 'visible') {
+      rafId = requestAnimationFrame(animateCanvas);
+    } else {
+      rafId = null;
     }
-    profileTilt.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-  });
-}
-
-// ---------- 5. Resume Modal Controls ----------
-const resumeBtn = document.getElementById('resumeBtn');
-const resumeModal = document.getElementById('resumeModal');
-const closeResumeModal = document.getElementById('closeResumeModal');
-const dismissResumeBtn = document.getElementById('dismissResumeBtn');
-const printResumeBtn = document.getElementById('printResumeBtn');
-
-if (resumeBtn && resumeModal) {
-  const openModal = () => {
-    resumeModal.classList.add('open');
-    if (closeResumeModal) closeResumeModal.focus();
   };
+
+  if (canvas && ctx) {
+    resizeCanvas();
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+        if (reduceMotion) drawFrame();
+      }, 150);
+    }, { passive: true });
+
+    if (reduceMotion) {
+      drawFrame();
+    } else {
+      animateCanvas();
+    }
+  }
+
+  // ---------- 4. Subtle 3D Tilt on Profile Frame ----------
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const profileTilt = document.getElementById('profileTilt');
+  let tiltRect = null;
+
+  if (profileTilt && finePointer) {
+    let tiltFrame = null;
+    const invalidateRect = () => { tiltRect = null; };
+    window.addEventListener('scroll', invalidateRect, { passive: true });
+    window.addEventListener('resize', invalidateRect, { passive: true });
+
+    profileTilt.addEventListener('mouseenter', () => {
+      if (!reduceMotion) tiltRect = profileTilt.getBoundingClientRect();
+    });
+    profileTilt.addEventListener('mousemove', (e) => {
+      if (reduceMotion || tiltFrame) return;
+      tiltFrame = requestAnimationFrame(() => {
+        tiltFrame = null;
+        if (!tiltRect) tiltRect = profileTilt.getBoundingClientRect();
+        const rx = (((e.clientY - tiltRect.top) / tiltRect.height) - 0.5) * -10;
+        const ry = (((e.clientX - tiltRect.left) / tiltRect.width) - 0.5) * 10;
+        profileTilt.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+    });
+    profileTilt.addEventListener('mouseleave', () => {
+      if (tiltFrame) {
+        cancelAnimationFrame(tiltFrame);
+        tiltFrame = null;
+      }
+      tiltRect = null;
+      profileTilt.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  // ---------- 5. Resume Modal Controls ----------
+  const resumeBtn = document.getElementById('resumeBtn');
+  const resumeModal = document.getElementById('resumeModal');
+  const closeResumeModal = document.getElementById('closeResumeModal');
+  const dismissResumeBtn = document.getElementById('dismissResumeBtn');
+  const printResumeBtn = document.getElementById('printResumeBtn');
+
   const hideModal = () => {
+    if (!resumeModal || !resumeModal.classList.contains('open')) return;
     resumeModal.classList.remove('open');
-    resumeBtn.focus();
+    if (resumeBtn) resumeBtn.focus();
   };
 
-  resumeBtn.addEventListener('click', openModal);
-  if (closeResumeModal) closeResumeModal.addEventListener('click', hideModal);
-  if (dismissResumeBtn) dismissResumeBtn.addEventListener('click', hideModal);
-  resumeModal.addEventListener('click', (e) => {
-    if (e.target === resumeModal) hideModal();
-  });
+  if (resumeBtn && resumeModal) {
+    resumeBtn.addEventListener('click', () => {
+      resumeModal.classList.add('open');
+      if (closeResumeModal) closeResumeModal.focus();
+    });
+    if (closeResumeModal) closeResumeModal.addEventListener('click', hideModal);
+    if (dismissResumeBtn) dismissResumeBtn.addEventListener('click', hideModal);
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) hideModal();
+    });
+    if (printResumeBtn) {
+      printResumeBtn.addEventListener('click', () => {
+        hideModal();
+        window.print();
+      });
+    }
+  }
+
+  // Single unified Escape & visibility/motion lifecycle listeners
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && resumeModal.classList.contains('open')) hideModal();
+    if (e.key !== 'Escape') return;
+    closeMenu();
+    hideModal();
   });
-  if (printResumeBtn) {
-    printResumeBtn.addEventListener('click', () => {
-      hideModal();
-      window.print();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      if (!reduceMotion) {
+        if (canvas && ctx && rafId === null) animateCanvas();
+        if (typewriterEl && typeTimer === null) scheduleTypewriter(600);
+      }
+    } else {
+      stopCanvas();
+      clearTimeout(typeTimer);
+      typeTimer = null;
+    }
+  });
+
+  const onMotionChange = (e) => {
+    reduceMotion = e.matches;
+    if (reduceMotion) {
+      stopCanvas();
+      clearTimeout(typeTimer);
+      typeTimer = null;
+      if (canvas && ctx) drawFrame();
+      if (typewriterEl) typewriterEl.textContent = roles[0];
+    } else {
+      if (canvas && ctx && rafId === null) animateCanvas();
+      if (typewriterEl && typeTimer === null) scheduleTypewriter(1000);
+    }
+  };
+  if (typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', onMotionChange);
+  }
+
+  // ---------- 6. Copy Email & Contact Form ----------
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  const formStatus = document.getElementById('formStatus');
+  if (copyEmailBtn) {
+    let copyTimer = null;
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.dataset.email || '';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailBtn.textContent = 'Copied!';
+      } catch {
+        copyEmailBtn.textContent = 'Use mailto';
+      }
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyEmailBtn.textContent = 'Copy';
+      }, 2400);
     });
   }
-}
 
-// ---------- 6. Copy Email & Contact Form ----------
-const copyEmailBtn = document.getElementById('copyEmailBtn');
-const formStatus = document.getElementById('formStatus');
-if (copyEmailBtn) {
-  let copyTimer = null;
-  copyEmailBtn.addEventListener('click', async () => {
-    const email = copyEmailBtn.dataset.email || '';
-    try {
-      await navigator.clipboard.writeText(email);
-      copyEmailBtn.textContent = 'Copied!';
-    } catch {
-      copyEmailBtn.textContent = 'Use mailto';
-    }
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(() => {
-      copyEmailBtn.textContent = 'Copy';
-    }, 2400);
-  });
-}
+  const contactForm = document.getElementById('contactForm');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (contactForm && formStatus) {
+    const senderName = document.getElementById('senderName');
+    const senderEmail = document.getElementById('senderEmail');
+    const senderSubject = document.getElementById('senderSubject');
+    const senderMessage = document.getElementById('senderMessage');
 
-const contactForm = document.getElementById('contactForm');
-if (contactForm && formStatus) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('senderName').value.trim();
-    const email = document.getElementById('senderEmail').value.trim();
-    const subject = document.getElementById('senderSubject').value.trim();
-    const message = document.getElementById('senderMessage').value.trim();
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = senderName.value.trim();
+      const email = senderEmail.value.trim();
+      const subject = senderSubject.value.trim();
+      const message = senderMessage.value.trim();
 
-    if (!name || !email || !subject || !message) {
-      formStatus.textContent = 'Please fill in all fields before sending.';
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      formStatus.textContent = 'Please enter a valid email address.';
-      return;
-    }
-
-    const body = encodeURIComponent(`Hi Akshith,\n\n${message}\n\nFrom: ${name} (${email})`);
-    const mailtoUrl = `mailto:akshtihdasari3927@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-    formStatus.textContent = 'Opening your email client with a pre-filled draft...';
-    window.location.href = mailtoUrl;
-  });
-}
-
-// ---------- 7. Scroll Reveal, Skill Bars & Active Nav Spy ----------
-const revealEls = document.querySelectorAll('.reveal');
-const barEls = document.querySelectorAll('.bar i');
-
-if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        revealObserver.unobserve(entry.target);
+      if (!name || !email || !subject || !message) {
+        formStatus.textContent = 'Please fill in all fields before sending.';
+        return;
       }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach((el) => revealObserver.observe(el));
-
-  const barObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const bar = entry.target;
-        const fill = bar.dataset.w || '0.5';
-        bar.style.transform = `scaleX(${fill})`;
-        barObserver.unobserve(bar);
+      if (!emailRe.test(email)) {
+        formStatus.textContent = 'Please enter a valid email address.';
+        return;
       }
-    });
-  }, { threshold: 0.3 });
-  barEls.forEach((b) => barObserver.observe(b));
 
-  const sections = document.querySelectorAll('main section[id]');
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-        });
-      }
+      const body = encodeURIComponent(`Hi Akshith,\n\n${message}\n\nFrom: ${name} (${email})`);
+      const mailtoUrl = `mailto:akshtihdasari3927@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+      formStatus.textContent = 'Opening your email client with a pre-filled draft...';
+      window.location.href = mailtoUrl;
     });
-  }, { rootMargin: '-38% 0px -52% 0px' });
-  sections.forEach((sec) => navObserver.observe(sec));
-} else {
-  revealEls.forEach((el) => el.classList.add('in'));
-  barEls.forEach((bar) => {
-    bar.style.transform = `scaleX(${bar.dataset.w || '0.5'})`;
-  });
-}
+  }
+
+  // ---------- 7. Scroll Reveal, Skill Bars & Active Nav Spy ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const barEls = document.querySelectorAll('.bar i');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    const barObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          bar.style.transform = `scaleX(${bar.dataset.w || '0.5'})`;
+          observer.unobserve(bar);
+        }
+      }
+    }, { threshold: 0.3 });
+    barEls.forEach((b) => barObserver.observe(b));
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinkMap = new Map(
+      navLinks.map((link) => [link.getAttribute('href').slice(1), link])
+    );
+    let activeLink = null;
+
+    const navObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const nextLink = navLinkMap.get(entry.target.id);
+        if (nextLink && nextLink !== activeLink) {
+          if (activeLink) activeLink.classList.remove('active');
+          nextLink.classList.add('active');
+          activeLink = nextLink;
+        }
+      }
+    }, { rootMargin: '-38% 0px -52% 0px' });
+    sections.forEach((sec) => navObserver.observe(sec));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+    barEls.forEach((bar) => {
+      bar.style.transform = `scaleX(${bar.dataset.w || '0.5'})`;
+    });
+  }
+})();
 </script>
 
 </body>
